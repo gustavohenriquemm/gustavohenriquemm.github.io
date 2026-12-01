@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Gustavo</title>
+    <link rel="icon" type="image/svg+xml" href="./meusite/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..700;1,500..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./meusite/homr.css ">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./meusite/theme-beige.css?v=20261201b">
+    <script defer src="./meusite/projetos.js?v=20261113k"></script>
+    <script defer src="./meusite/movimento.js?v=20261201a"></script>
+    <script defer src="./meusite/sobre-strip.js?v=20261113k"></script>
+</head>
+<body>
+
+                    <header class="site-header">
+                        <nav class="cabecalho_menu" aria-label="Navegação principal">
+                            <a class="site-brand" href="#HOME" aria-label="Gustavo Henrique — início">
+                                <span class="site-brand__monogram" aria-hidden="true">GH</span>
+                                <span class="site-brand__divider" aria-hidden="true"></span>
+                                <span class="site-brand__name">Gustavo <strong>Henrique</strong></span>
+                            </a>
+                            <ul class="cabecalho_menu_Icons">
+                                <li><a class="cabecalho_menu_links is-active" href="#HOME">Home</a></li>
+                                <li><a class="cabecalho_menu_links" href="#SOBRE_MIM">Sobre mim</a></li>
+                                <li><a class="cabecalho_menu_links" href="#MEUS_PROJETOS">Projetos</a></li>
+                                <li><a class="cabecalho_menu_links" href="#SERVICOS">Serviços</a></li>
+                                <li><a class="cabecalho_menu_links" href="#FALE_COMIGO">Contato</a></li>
+                            </ul>
+                            <a class="header-cta" href="https://wa.me/5511956081554" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span>Fale comigo</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                    
+                            <div class="mobile-menu-icon">
+                                <button type="button" onclick="menuShow()" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile-panel">
+                                    <img class="icon" src="./meusite/img/menu_white_36dp (1).svg" alt="" aria-hidden="true">
+                                </button>
+                            </div>  
+                        </nav>
+                    
+                        <div class="menu_mobile" id="menu-mobile-panel">
+                            <ul class="cabecalho_menu_mobile">
+                                <a class="botoes_mobile" href="#HOME">🏠Home</a>
+                                <a class="botoes_mobile" href="#SOBRE_MIM">👨🏾‍💻Sobre mim</a>
+                                <a class="botoes_mobile" href="#MEUS_PROJETOS">💻Projetos</a>
+                                <a class="botoes_mobile" href="#SERVICOS">🧩Serviços</a>
+                                <a class="botoes_mobile" href="#FALE_COMIGO">📩Contato</a>
+                            </ul>
+                        </div>
+                    </header>
+                    <main>
+                        <section id="HOME" class="hero-editorial" aria-labelledby="hero-title" data-parallax-root>
+                            <div class="hero-editorial__grid" aria-hidden="true"></div>
+                            <div class="hero-editorial__eyebrow" data-reveal>
+                                <span aria-hidden="true"></span>
+                                <p>Portfólio profissional</p>
+                            </div>
+
+                            <div class="hero-editorial__stage">
+                                <h1 id="hero-title" class="hero-editorial__title" aria-label="Gustavo Henrique">
+                                    <span class="hero-editorial__first" data-reveal>Gustavo</span>
+                                    <span class="sr-only">Henrique</span>
+                                </h1>
+                                <span class="hero-editorial__last" aria-hidden="true" data-reveal style="--delay: 140ms">Henrique</span>
+
+                                <div class="hero-editorial__shape hero-editorial__shape--back" aria-hidden="true"></div>
+                                <div class="hero-editorial__shape hero-editorial__shape--front" aria-hidden="true"></div>
+
+                                <svg class="hero-editorial__orbits" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M360,655 C250,430 610,120 925,118 C1195,117 1095,430 1330,498" />
+                                    <path d="M394,718 C470,850 1045,790 1268,520" />
+                                </svg>
+
+                                <div class="hero-editorial__code-window" aria-hidden="true">
+                                    <span class="hero-editorial__window-dots"><i></i><i></i><i></i></span>
+                                    <i class="fa-solid fa-code"></i>
+                                    <span class="hero-editorial__code-lines"><b></b><b></b><b></b><b></b></span>
+                                </div>
+
+                                <figure class="hero-editorial__laptop">
+                                    <span class="hero-editorial__laptop-lid">
+                                        <img src="./meusite/img/notebook-codigo-editorial.png" alt="Notebook abrindo e exibindo um editor de código colorido">
+                                        <span class="hero-editorial__screen-mask" aria-hidden="true">
+                                            <pre class="hero-editorial__typed-code"><code id="hero-laptop-code"></code><i class="hero-editorial__typing-caret"></i></pre>
+                                        </span>
+                                    </span>
+                                    <span class="hero-editorial__laptop-base" aria-hidden="true">
+                                        <img src="./meusite/img/notebook-codigo-editorial.png" alt="">
+                                    </span>
+                                </figure>
+
+                                <figure class="hero-editorial__portrait" data-reveal style="--delay: 200ms">
+                                    <img src="./meusite/img/gustavo-recorte-editorial-v3.png" alt="Gustavo Henrique, desenvolvedor web, usando blazer claro">
+                                </figure>
+
+                                <div class="hero-editorial__intro" data-reveal style="--delay: 260ms">
+                                    <span class="hero-editorial__intro-line" aria-hidden="true"></span>
+                                    <p>Desenvolvimento web com foco em soluções <strong>modernas, funcionais e personalizadas.</strong></p>
+                                    <a href="#MEUS_PROJETOS"> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Ver Projetos</a>
+                                </div>
+
+                                <div class="hero-editorial__tech" aria-label="Tecnologias: React, JavaScript, TypeScript, Tailwind CSS e Python" data-reveal style="--delay: 320ms">
+                                    <span title="React"><i class="fa-brands fa-react" aria-hidden="true"></i><span class="sr-only">React</span></span>
+                                    <span class="hero-editorial__tech-js" title="JavaScript">JS</span>
+                                    <span class="hero-editorial__tech-ts" title="TypeScript">TS</span>
+                                    <span class="hero-editorial__tech-tailwind" title="Tailwind CSS" aria-label="Tailwind CSS">≈</span>
+                                    <span title="Python"><i class="fa-brands fa-python" aria-hidden="true"></i><span class="sr-only">Python</span></span>
+                                </div>
+
+                                <span class="hero-editorial__pill hero-editorial__pill--development" aria-hidden="true"><i class="fa-solid fa-code"></i> Desenvolvimento Web</span>
+                                <span class="hero-editorial__pill hero-editorial__pill--performance" aria-hidden="true"><i class="fa-solid fa-rocket"></i> Performance</span>
+                                <span class="hero-editorial__pill hero-editorial__pill--systems" aria-hidden="true"><i class="fa-solid fa-laptop"></i> Sites e Sistemas</span>
+                                <span class="hero-editorial__pill hero-editorial__pill--solutions" aria-hidden="true"><i class="fa-solid fa-layer-group"></i> Soluções Digitais</span>
+                            </div>
+                            <div class="hero-editorial__seam" aria-hidden="true"></div>
+                        </section>
+
+                        <section id="SOBRE_MIM" class="profile-sheet" aria-labelledby="about-title">
+                            <div class="profile-sheet__inner">
+                                <div class="profile-sheet__meta" data-reveal>
+                                    <span>02 / Sobre mim</span>
+                                    <span>Perfil profissional</span>
+                                </div>
+
+                                <div class="profile-sheet__opening">
+                                    <figure class="profile-sheet__photo" data-reveal data-tilt>
+                                        <span class="profile-sheet__photo-number" aria-hidden="true">GH</span>
+                                        <img src="./meusite/img/gustavo-notebook-v2.png" alt="Gustavo Henrique sentado à mesa usando um notebook">
+                                        <figcaption>Gustavo Henrique · Desenvolvedor web</figcaption>
+                                    </figure>
+
+                                    <article class="profile-sheet__hello" data-reveal style="--delay: 120ms">
+                                        <p class="profile-sheet__kicker">Olá, eu sou o Gustavo.</p>
+                                        <h2 id="about-title">Hello World,</h2>
+                                        <p class="profile-sheet__lead">Sou estudante de Engenharia da Computação e desenvolvedor web apaixonado por transformar problemas em interfaces claras e funcionais.</p>
+                                        <div class="profile-sheet__copy">
+                                            <p>Tenho experiência com JavaScript, Next.js e TailwindCSS, criando aplicações modernas, responsivas e com boa performance.</p>
+                                            <p>Também trabalho com Node.js e MongoDB para organizar a lógica, os dados e a integração entre front-end e back-end.</p>
+                                        </div>
+                                        <p class="profile-sheet__signature">Desenvolvimento web · Front-end · Back-end</p>
+                                    </article>
+                                </div>
+
+                                <div class="profile-sheet__facts" data-about-strip aria-label="Formação, competências e serviços">
+                                    <div class="profile-sheet__facts-column">
+                                        <article class="profile-fact" data-reveal>
+                                            <div class="profile-fact__title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><h3>Educação</h3></div>
+                                            <strong>Engenharia da Computação</strong>
+                                        </article>
+                                        <article class="profile-fact" data-reveal style="--delay: 70ms">
+                                            <div class="profile-fact__title"><i class="fa-solid fa-display" aria-hidden="true"></i><h3>Software Skills</h3></div>
+                                            <ul class="profile-fact__icon-list">
+                                                <li><i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span></li>
+                                                <li><b aria-hidden="true">N</b><span>Next.js</span></li>
+                                                <li><i class="fa-brands fa-node-js" aria-hidden="true"></i><span>Node.js</span></li>
+                                                <li><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>MongoDB</span></li>
+                                            </ul>
+                                        </article>
+                                    </div>
+                                    <article class="profile-fact" data-reveal style="--delay: 140ms">
+                                        <div class="profile-fact__title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><h3>Skills</h3></div>
+                                        <ul class="profile-fact__icon-list">
+                                            <li><i class="fa-brands fa-bootstrap" aria-hidden="true"></i><span>Bootstrap</span></li>
+                                            <li><i class="fa-solid fa-wind" aria-hidden="true"></i><span>TailwindCSS</span></li>
+                                            <li><i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span></li>
+                                            <li><i class="fa-solid fa-database" aria-hidden="true"></i><span>SQL</span></li>
+                                        </ul>
+                                    </article>
+                                    <article class="profile-fact" id="SERVICOS" data-reveal style="--delay: 210ms">
+                                        <div class="profile-fact__title"><i class="fa-solid fa-list-check" aria-hidden="true"></i><h3>Serviços</h3></div>
+                                        <ul class="profile-fact__icon-list">
+                                            <li><i class="fa-solid fa-building" aria-hidden="true"></i><span>Sites institucionais</span></li>
+                                            <li><i class="fa-solid fa-rocket" aria-hidden="true"></i><span>Landing pages</span></li>
+                                            <li><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><span>Sistemas web</span></li>
+                                            <li><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Lojas virtuais</span></li>
+                                            <li><i class="fa-solid fa-link" aria-hidden="true"></i><span>Sites Bio</span></li>
+                                        </ul>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="tech-ribbon" aria-label="Tecnologias e ferramentas utilizadas">
+                            <div class="tech-ribbon__track">
+                                <div class="tech-ribbon__group">
+                                    <span><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span>
+                                    <span><i class="fa-brands fa-react" aria-hidden="true"></i>React</span>
+                                    <span><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</span>
+                                    <span><b aria-hidden="true">TS</b>TypeScript</span>
+                                    <span><b aria-hidden="true">N</b>Next.js</span>
+                                    <span><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span>
+                                    <span><i class="fa-solid fa-wind" aria-hidden="true"></i>TailwindCSS</span>
+                                    <span><i class="fa-brands fa-bootstrap" aria-hidden="true"></i>Bootstrap</span>
+                                    <span><i class="fa-solid fa-leaf" aria-hidden="true"></i>MongoDB</span>
+                                    <span><i class="fa-brands fa-python" aria-hidden="true"></i>Python</span>
+                                    <span><i class="fa-solid fa-database" aria-hidden="true"></i>SQL</span>
+                                    <span><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span>
+                                    <span><i class="fa-brands fa-react" aria-hidden="true"></i>React</span>
+                                    <span><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</span>
+                                    <span><b aria-hidden="true">TS</b>TypeScript</span>
+                                    <span><b aria-hidden="true">N</b>Next.js</span>
+                                    <span><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span>
+                                    <span><i class="fa-solid fa-wind" aria-hidden="true"></i>TailwindCSS</span>
+                                    <span><i class="fa-brands fa-bootstrap" aria-hidden="true"></i>Bootstrap</span>
+                                    <span><i class="fa-solid fa-leaf" aria-hidden="true"></i>MongoDB</span>
+                                    <span><i class="fa-brands fa-python" aria-hidden="true"></i>Python</span>
+                                    <span><i class="fa-solid fa-database" aria-hidden="true"></i>SQL</span>
+                                </div>
+                                <div class="tech-ribbon__group" aria-hidden="true">
+                                    <span><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span>
+                                    <span><i class="fa-brands fa-react" aria-hidden="true"></i>React</span>
+                                    <span><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</span>
+                                    <span><b aria-hidden="true">TS</b>TypeScript</span>
+                                    <span><b aria-hidden="true">N</b>Next.js</span>
+                                    <span><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span>
+                                    <span><i class="fa-solid fa-wind" aria-hidden="true"></i>TailwindCSS</span>
+                                    <span><i class="fa-brands fa-bootstrap" aria-hidden="true"></i>Bootstrap</span>
+                                    <span><i class="fa-solid fa-leaf" aria-hidden="true"></i>MongoDB</span>
+                                    <span><i class="fa-brands fa-python" aria-hidden="true"></i>Python</span>
+                                    <span><i class="fa-solid fa-database" aria-hidden="true"></i>SQL</span>
+                                    <span><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span>
+                                    <span><i class="fa-brands fa-react" aria-hidden="true"></i>React</span>
+                                    <span><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</span>
+                                    <span><b aria-hidden="true">TS</b>TypeScript</span>
+                                    <span><b aria-hidden="true">N</b>Next.js</span>
+                                    <span><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span>
+                                    <span><i class="fa-solid fa-wind" aria-hidden="true"></i>TailwindCSS</span>
+                                    <span><i class="fa-brands fa-bootstrap" aria-hidden="true"></i>Bootstrap</span>
+                                    <span><i class="fa-solid fa-leaf" aria-hidden="true"></i>MongoDB</span>
+                                    <span><i class="fa-brands fa-python" aria-hidden="true"></i>Python</span>
+                                    <span><i class="fa-solid fa-database" aria-hidden="true"></i>SQL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <section id="MEUS_PROJETOS" class="projects-showcase" aria-labelledby="projects-title">
+                            <div class="projects-showcase__inner">
+                                <header class="projects-showcase__header scroll-animation">
+                                    <div>
+                                        <p class="projects-showcase__eyebrow">Portfólio selecionado · 17 projetos</p>
+                                        <h2 id="projects-title" class="projects-showcase__title">Meus <em>projetos</em></h2>
+                                    </div>
+                                    <p class="projects-showcase__intro">Sites e sistemas reais organizados por tipo. Escolha uma pasta para conhecer os trabalhos e abrir cada projeto publicado.</p>
+                                </header>
+
+                                <div class="project-folders" role="tablist" aria-label="Categorias de projetos">
+                                    <button class="project-folder project-folder--sites is-active" id="folder-sites" type="button" role="tab" aria-selected="true" aria-controls="panel-sites" tabindex="0" data-project-category="sites">
+                                        <span class="project-folder__tab" aria-hidden="true"></span>
+                                        <span class="project-folder__previews" aria-hidden="true">
+                                            <img src="./meusite/img/projetos-atualizados/pasta-ebenezer.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/pasta-mocidade.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/cantor-eric.webp" alt="">
+                                        </span>
+                                        <span class="project-folder__body">
+                                            <span class="project-folder__number">01</span>
+                                            <span class="project-folder__name">Sites institucionais</span>
+                                            <span class="project-folder__count">03 projetos</span>
+                                        </span>
+                                    </button>
+
+                                    <button class="project-folder project-folder--landing" id="folder-landing" type="button" role="tab" aria-selected="false" aria-controls="panel-landing" tabindex="-1" data-project-category="landing">
+                                        <span class="project-folder__tab" aria-hidden="true"></span>
+                                        <span class="project-folder__previews" aria-hidden="true">
+                                            <img src="./meusite/img/projetos-atualizados/fisioterapia-landing.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/nail-design.png" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/studio-beauty.png" alt="">
+                                        </span>
+                                        <span class="project-folder__body">
+                                            <span class="project-folder__number">02</span>
+                                            <span class="project-folder__name">Landing pages</span>
+                                            <span class="project-folder__count">04 projetos</span>
+                                        </span>
+                                    </button>
+
+                                    <button class="project-folder project-folder--systems" id="folder-systems" type="button" role="tab" aria-selected="false" aria-controls="panel-systems" tabindex="-1" data-project-category="systems">
+                                        <span class="project-folder__tab" aria-hidden="true"></span>
+                                        <span class="project-folder__previews" aria-hidden="true">
+                                            <img src="./meusite/img/projetos-atualizados/agendamento-barbearia.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/pizzaria.webp" alt="">
+                                        </span>
+                                        <span class="project-folder__body">
+                                            <span class="project-folder__number">03</span>
+                                            <span class="project-folder__name">Sistemas web</span>
+                                            <span class="project-folder__count">02 projetos</span>
+                                        </span>
+                                    </button>
+
+                                    <button class="project-folder project-folder--stores" id="folder-stores" type="button" role="tab" aria-selected="false" aria-controls="panel-stores" tabindex="-1" data-project-category="stores">
+                                        <span class="project-folder__tab" aria-hidden="true"></span>
+                                        <span class="project-folder__previews" aria-hidden="true">
+                                            <img src="./meusite/img/projetos-atualizados/loja-virtual.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/pata-feliz.webp" alt="">
+                                        </span>
+                                        <span class="project-folder__body">
+                                            <span class="project-folder__number">04</span>
+                                            <span class="project-folder__name">Lojas virtuais</span>
+                                            <span class="project-folder__count">02 projetos</span>
+                                        </span>
+                                    </button>
+
+                                    <button class="project-folder project-folder--bios" id="folder-bios" type="button" role="tab" aria-selected="false" aria-controls="panel-bios" tabindex="-1" data-project-category="bios">
+                                        <span class="project-folder__tab" aria-hidden="true"></span>
+                                        <span class="project-folder__previews" aria-hidden="true">
+                                            <img src="./meusite/img/projetos-atualizados/bio-laura-viana.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/bio-clara-montenegro.webp" alt="">
+                                            <img src="./meusite/img/projetos-atualizados/bio-casa-pet.webp" alt="">
+                                        </span>
+                                        <span class="project-folder__body">
+                                            <span class="project-folder__number">05</span>
+                                            <span class="project-folder__name">Sites Bio</span>
+                                            <span class="project-folder__count">06 projetos</span>
+                                        </span>
+                                    </button>
+                                </div>
+
+                                <div class="project-panels" aria-live="polite">
+                                    <section class="project-panel" id="panel-sites" role="tabpanel" aria-labelledby="folder-sites" data-project-panel="sites">
+                                        <header class="project-panel__header">
+                                            <div>
+                                                <p class="project-panel__index">Categoria 01 · 03 projetos</p>
+                                                <h3>Sites institucionais</h3>
+                                            </div>
+                                            <p>Projetos de apresentação, conteúdo e comunicação criados para marcas, grupos e profissionais.</p>
+                                        </header>
+                                        <div class="project-grid">
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://pasta-ebenezer.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Pasta de Hinos Online">
+                                                    <img src="./meusite/img/projetos-atualizados/pasta-ebenezer.webp" alt="Página inicial atual do projeto Pasta de Hinos Online" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 01</p>
+                                                    <h4>Pasta de Hinos Online</h4>
+                                                    <p>Sistema web criado para organização e exibição de letras de hinos online, com navegação entre páginas e formatação padronizada.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/Pasta_Ebenezer" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://pasta-ebenezer.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://pastamocidade.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Sistema de Hinos com Navegação">
+                                                    <img src="./meusite/img/projetos-atualizados/pasta-mocidade.webp" alt="Página inicial atual do projeto Sistema de Hinos com Navegação" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 02</p>
+                                                    <h4>Sistema de Hinos com Navegação</h4>
+                                                    <p>Versão estruturada da pasta de hinos, com páginas individuais para cada música, organização modular e layout padronizado.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/Pasta-mocidade" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://pastamocidade.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://agendamento-eric.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Página de Contato do Cantor Eric">
+                                                    <img src="./meusite/img/projetos-atualizados/cantor-eric.webp" alt="Página inicial atual do projeto Página de Contato do Cantor" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 03</p>
+                                                    <h4>Página de Contato — Cantor</h4>
+                                                    <p>Página personalizada para um cantor, com apresentação profissional, formulário de mensagem e links de comunicação com o público.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/Agendamento-Eric" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://agendamento-eric.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </section>
+
+                                    <section class="project-panel" id="panel-landing" role="tabpanel" aria-labelledby="folder-landing" data-project-panel="landing" hidden>
+                                        <header class="project-panel__header">
+                                            <div>
+                                                <p class="project-panel__index">Categoria 02 · 04 projetos</p>
+                                                <h3>Landing pages</h3>
+                                            </div>
+                                            <p>Páginas focadas em apresentação clara, identidade visual e conversão para serviços profissionais.</p>
+                                        </header>
+                                        <div class="project-grid">
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://leadin-page.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Landing Page de Fisioterapia">
+                                                    <img src="./meusite/img/projetos-atualizados/fisioterapia-landing.webp" alt="Página inicial atual da Landing Page de Fisioterapia" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 04</p>
+                                                    <h4>Landing Page — Fisioterapia</h4>
+                                                    <p>Página institucional para divulgação de serviços de fisioterapia, com apresentação profissional, tratamentos e contato.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/Leadin-Page" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://leadin-page.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://landinpage-fisio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Landing Page Fisioterapia Pro">
+                                                    <img src="./meusite/img/projetos-atualizados/fisioterapia-pro.webp" alt="Página inicial atual da Landing Page Fisioterapia Pro" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 05</p>
+                                                    <h4>Landing Page — Fisioterapia Pro</h4>
+                                                    <p>Landing page responsiva para divulgação de serviços de fisioterapia, com seções de serviços, apresentação e contato.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                                                        <a href="https://landinpage-fisio.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://naildesign1.gustavohenriquemm.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nail Design — Beleza em Cada Detalhe">
+                                                    <img src="./meusite/img/projetos-atualizados/nail-design.png" alt="Página inicial do projeto Nail Design — Beleza em Cada Detalhe" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 06</p>
+                                                    <h4>Nail Design — Beleza em Cada Detalhe</h4>
+                                                    <p>Landing page para estúdio de nail design, com apresentação de serviços, galeria, depoimentos e formulário de agendamento.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                                                        <a href="https://naildesign1.gustavohenriquemm.com/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://naildesign.gustavohenriquemm.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Studio Beauty">
+                                                    <img src="./meusite/img/projetos-atualizados/studio-beauty.png" alt="Página inicial do projeto Studio Beauty" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 07</p>
+                                                    <h4>Studio Beauty</h4>
+                                                    <p>Landing page premium para studio de beleza, com serviços, galeria, depoimentos, localização e chamada para agendamento pelo WhatsApp.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                                                        <a href="https://naildesign.gustavohenriquemm.com/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </section>
+
+                                    <section class="project-panel" id="panel-systems" role="tabpanel" aria-labelledby="folder-systems" data-project-panel="systems" hidden>
+                                        <header class="project-panel__header">
+                                            <div>
+                                                <p class="project-panel__index">Categoria 03 · 02 projetos</p>
+                                                <h3>Sistemas web</h3>
+                                            </div>
+                                            <p>Experiências interativas com fluxos de agendamento, pedidos e organização de informações.</p>
+                                        </header>
+                                        <div class="project-grid">
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://agendamento-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Sistema de Agendamento de Barbearia">
+                                                    <img src="./meusite/img/projetos-atualizados/agendamento-barbearia.webp" alt="Página inicial atual do Sistema de Agendamento de Barbearia" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 08</p>
+                                                    <h4>Sistema de Agendamento — Barbearia</h4>
+                                                    <p>Plataforma web para simular o agendamento de horários, com escolha de serviços e definição de disponibilidade.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/demo-portfolio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://agendamento-iota-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://pizzaria-portifolio-rho.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Sistema de Pedidos da Pizzaria">
+                                                    <img src="./meusite/img/projetos-atualizados/pizzaria.webp" alt="Página inicial atual do Sistema de Pedidos da Pizzaria" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 09</p>
+                                                    <h4>Sistema de Pedidos — Pizzaria</h4>
+                                                    <p>Aplicação para simular pedidos online, com seleção de sabores, carrinho e preenchimento de dados de entrega.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/Pizzaria_p" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://pizzaria-portifolio-rho.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </section>
+
+                                    <section class="project-panel" id="panel-stores" role="tabpanel" aria-labelledby="folder-stores" data-project-panel="stores" hidden>
+                                        <header class="project-panel__header">
+                                            <div>
+                                                <p class="project-panel__index">Categoria 04 · 02 projetos</p>
+                                                <h3>Lojas virtuais</h3>
+                                            </div>
+                                            <p>Catálogo digital com produtos, busca, categorias e experiência básica de compra.</p>
+                                        </header>
+                                        <div class="project-grid">
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://loja-oficial-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Loja Virtual Ro Presentes">
+                                                    <img src="./meusite/img/projetos-atualizados/loja-virtual.webp" alt="Página inicial atual da Loja Virtual Ro Presentes" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 10</p>
+                                                    <h4>Loja Virtual — Ro Presentes</h4>
+                                                    <p>E-commerce demonstrativo com exibição organizada de produtos, imagens, preços, categorias e carrinho funcional.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/LojaOficial" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://loja-oficial-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/pata-feliz/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Pet Shop PataFeliz">
+                                                    <img src="./meusite/img/projetos-atualizados/pata-feliz.webp" alt="Página inicial do Pet Shop PataFeliz" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 11</p>
+                                                    <h4>Pet Shop — PataFeliz</h4>
+                                                    <p>Loja virtual completa para pet shop com catálogo por categorias, busca rápida, promoções em destaque e carrinho funcional.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/pata-feliz" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/pata-feliz/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </section>
+
+                                    <section class="project-panel" id="panel-bios" role="tabpanel" aria-labelledby="folder-bios" data-project-panel="bios" hidden>
+                                        <header class="project-panel__header">
+                                            <div>
+                                                <p class="project-panel__index">Categoria 05 · 06 projetos</p>
+                                                <h3>Sites Bio</h3>
+                                            </div>
+                                            <p>Páginas bio interativas com identidade própria para redes sociais, agendamentos e vendas no WhatsApp — veja cada modelo individual ou todos juntos na vitrine final.</p>
+                                        </header>
+                                        <div class="project-grid">
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/sites-bio/laura-viana/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Site Bio Ateliê Laura Viana">
+                                                    <img src="./meusite/img/projetos-atualizados/bio-laura-viana.webp" alt="Página inicial do Site Bio Ateliê Laura Viana" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 12</p>
+                                                    <h4>Site Bio — Ateliê Laura Viana</h4>
+                                                    <p>Site bio para beleza e nail designer, com cartão de agendamento, catálogo de procedimentos, redes sociais e localização.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/sites-bio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/sites-bio/laura-viana/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/sites-bio/clara-montenegro/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Site Bio Clara Montenegro">
+                                                    <img src="./meusite/img/projetos-atualizados/bio-clara-montenegro.webp" alt="Página inicial do Site Bio Clara Montenegro" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 13</p>
+                                                    <h4>Site Bio — Clara Montenegro</h4>
+                                                    <p>Página bio elegante para nutricionista integrativa, destacando plano alimentar, consulta individual e contato direto no WhatsApp.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/sites-bio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/sites-bio/clara-montenegro/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/sites-bio/casa-do-pet-feliz/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Site Bio Casa do Pet Feliz">
+                                                    <img src="./meusite/img/projetos-atualizados/bio-casa-pet.webp" alt="Página inicial do Site Bio Casa do Pet Feliz" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 14</p>
+                                                    <h4>Site Bio — Casa do Pet Feliz</h4>
+                                                    <p>Site bio com mini loja interativa para pet shop, categorias de produtos, ofertas e pedido rápido direto no WhatsApp.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/sites-bio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/sites-bio/casa-do-pet-feliz/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/sites-bio/bianca-ferraz/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Site Bio Bianca Ferraz">
+                                                    <img src="./meusite/img/projetos-atualizados/bio-bianca-ferraz.webp" alt="Página inicial do Site Bio Bianca Ferraz" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 15</p>
+                                                    <h4>Site Bio — Bianca Ferraz</h4>
+                                                    <p>Página bio estratégica para marketing digital e consultoria, apresentando serviços, materiais e botão de atendimento.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/sites-bio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/sites-bio/bianca-ferraz/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/sites-bio/helena-prado/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Site Bio Helena Prado">
+                                                    <img src="./meusite/img/projetos-atualizados/bio-helena-prado.webp" alt="Página inicial do Site Bio Helena Prado" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 16</p>
+                                                    <h4>Site Bio — Helena Prado</h4>
+                                                    <p>Site bio sob medida para mentoria e carreira, organizando cursos, agenda de mentorias e links de conversão.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/sites-bio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/sites-bio/helena-prado/" target="_blank" rel="noopener noreferrer">Visitar site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+
+                                            <article class="project-work">
+                                                <a class="project-work__preview" href="https://gustavohenriquemm.github.io/sites-bio/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Vitrine Completa — Todos os Sites Bio Juntos">
+                                                    <img src="./meusite/img/projetos-atualizados/sites-bio.webp" alt="Vitrine completa reunindo todos os 5 Sites Bio juntos" loading="lazy">
+                                                    <span>Abrir projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                                </a>
+                                                <div class="project-work__content">
+                                                    <p class="project-work__number">Projeto 17</p>
+                                                    <h4>Vitrine Completa — Todos os Sites Bio</h4>
+                                                    <p>Hub interativo que reúne os 5 modelos acima lado a lado com simulação em tela de celular e abertura direta de cada página bio.</p>
+                                                    <div class="project-work__tech" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                                                    <div class="project-work__links">
+                                                        <a href="https://github.com/gustavohenriquemm/sites-bio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+                                                        <a href="https://gustavohenriquemm.github.io/sites-bio/" target="_blank" rel="noopener noreferrer">Visitar vitrine <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="FALE_COMIGO">
+                            <p class="Pagina_4_titulo scroll-animation">Fale comigo</p>
+                            <div class="Pagina_4_central">
+                                <div class="Pagina_4_img scroll-animation-left">
+                                    <img class="Pagina_4_esquerda" src="./meusite/img/Design sem nome (15).png" alt="Ilustração contato">
+                                </div>
+                                <div class="Pagina_4_direita scroll-animation-right">
+                                    <p class="Pagina_4_direita_feedback">Entre em contato comigo</p>
+                                    <div class="contact-direct" aria-label="Contatos diretos">
+                                        <a href="https://wa.me/5511956081554" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>+55 11 95608-1554</span></a>
+                                        <a href="mailto:gustavo.henrique.m2005@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>gustavo.henrique.m2005@gmail.com</span></a>
+                                    </div>
+                                    <form id="feedbackForm" action="#" method="POST">
+                                        <input type="text" name="nome" class="input_nome" placeholder="Nome..." required>
+                                        <input type="email" name="email" class="input_nome" placeholder="Email 📧..." required>
+                                        <input type="tel" name="telefone" class="input_nome" placeholder="Telefone 📞...">
+                                        <textarea name="mensagem" class="input_mesagem" placeholder="Mensagem 🔗..." required></textarea>
+                                        <button class="Buton_formulario" type="submit">Enviar</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </section>  
+                    </main>
+                    <!-- Modal de Agradecimento -->
+                    <div id="modalAgradecimento" class="modal-overlay">
+                        <div class="modal-conteudo">
+                            <span class="modal-icon">🙏</span>
+                            <h2 class="modal-titulo">Obrigado pelo feedback!</h2>
+                            <p class="modal-texto">Sua mensagem foi enviada com sucesso. Entrarei em contato em breve!</p>
+                            <button class="modal-fechar" onclick="fecharModal()">Fechar</button>
+                        </div>
+                    </div>
+
+                    <footer class="Footer">
+                        <p class="Footer_gu">&lt;/Gu&gt;</p>
+                        <p>Obrigado por visitar meu portfólio! Fique à vontade para entrar em contato para novos projetos, parcerias ou qualquer dúvida.</p>
+
+                        <div class="Footer_contact">
+                            <a href="https://wa.me/5511956081554" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>+55 11 95608-1554</a>
+                            <a href="mailto:gustavo.henrique.m2005@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>gustavo.henrique.m2005@gmail.com</a>
+                        </div>
+                        
+                        <div class="Footer_social">
+                            <a href="https://www.instagram.com/guhhh.mm/" target="_blank" class="Footer_social_link" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/gustavo-henrique-baa271208/" target="_blank" class="Footer_social_link" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </a>
+                            <a href="https://github.com/gustavohenriquemm" target="_blank" class="Footer_social_link" aria-label="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                        
+                        <p>© 2025 Gustavo Henrique de Moraes Meiras | Todos os direitos reservados</p>
+                    </footer> <!--RODDA PÉ DA PAGINA-->
+          
+        </body>
+        <script>
+// Animação de Scroll
+function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.scroll-animation, .scroll-animation-left, .scroll-animation-right, .scroll-animation-scale');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementTop < windowHeight - 100) {
+            element.classList.add('active');
+        }
+    });
+}
+
+// Executa ao carregar e ao rolar
+window.addEventListener('load', handleScrollAnimation);
+window.addEventListener('scroll', handleScrollAnimation);
+
+// Menu Mobile
+function menuShow() {
+    let menuMobile = document.querySelector('.menu_mobile');
+    let iconElement = document.querySelector('.icon');
+    let menuButton = document.querySelector('.mobile-menu-icon button');
+    
+    if (menuMobile.classList.contains('open')) {
+        menuMobile.classList.remove('open');
+        if (iconElement) {
+            iconElement.src = "./meusite/img/menu_white_36dp (1).svg";
+        }
+        if (menuButton) {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Abrir menu');
+        }
+    } else {
+        menuMobile.classList.add('open');
+        if (iconElement) {
+            iconElement.src = "./meusite/img/close_white_36dp.svg";
+        }
+        if (menuButton) {
+            menuButton.setAttribute('aria-expanded', 'true');
+            menuButton.setAttribute('aria-label', 'Fechar menu');
+        }
+    }
+}
+
+// Fechar menu mobile ao clicar em um link
+document.addEventListener('DOMContentLoaded', function() {
+    const menuLinks = document.querySelectorAll('.botoes_mobile');
+    const menuMobile = document.querySelector('.menu_mobile');
+    const iconElement = document.querySelector('.icon');
+    const menuButton = document.querySelector('.mobile-menu-icon button');
+    
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (menuMobile && menuMobile.classList.contains('open')) {
+                menuMobile.classList.remove('open');
+                if (iconElement) {
+                    iconElement.src = "./meusite/img/menu_white_36dp (1).svg";
+                }
+                if (menuButton) {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuButton.setAttribute('aria-label', 'Abrir menu');
+                }
+            }
+        });
+    });
+});
+</script>
+        <script>
+// Formulário de feedback com popup de agradecimento
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('feedbackForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome     = form.querySelector('[name="nome"]').value.trim();
+            const email    = form.querySelector('[name="email"]').value.trim();
+            const telefone = form.querySelector('[name="telefone"]').value.trim();
+            const mensagem = form.querySelector('[name="mensagem"]').value.trim();
+
+            const texto =
+                '📩 *Novo Feedback - Portfólio*\n\n' +
+                '*Nome:* ' + nome + '\n' +
+                '*E-mail:* ' + email + '\n' +
+                '*Telefone:* ' + (telefone || 'Não informado') + '\n\n' +
+                '*Mensagem:*\n' + mensagem;
+
+            const url = 'https://wa.me/5511956081554?text=' + encodeURIComponent(texto);
+            window.open(url, '_blank');
+
+            form.reset();
+            abrirModal();
+        });
+    }
+
+    // Fechar modal ao clicar fora
+    const overlay = document.getElementById('modalAgradecimento');
+    if (overlay) {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) fecharModal();
+        });
+    }
+});
+
+function abrirModal() {
+    const modal = document.getElementById('modalAgradecimento');
+    if (modal) modal.classList.add('ativo');
+}
+
+function fecharModal() {
+    const modal = document.getElementById('modalAgradecimento');
+    if (modal) modal.classList.remove('ativo');
+}
+        </script>
+</html>
