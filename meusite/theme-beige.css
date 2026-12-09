@@ -953,7 +953,7 @@ body {
 
 .hero-editorial__stage {
     position: relative;
-    z-index: auto;
+    z-index: 2;
     width: min(100%, 1500px);
     min-height: clamp(820px, calc(100svh - 92px), 980px);
     margin: 0 auto;
@@ -1181,11 +1181,11 @@ body {
     position: absolute;
     inset: 0;
     margin: 0;
-    padding: 7% 9% 6% 10%;
+    padding: 10% 9% 6% 12%;
     overflow: hidden;
     color: #f0d0a9;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: clamp(0.38rem, 0.58vw, 0.54rem);
+    font-family: 'JetBrains Mono', Consolas, "Courier New", monospace;
+    font-size: clamp(0.38rem, 0.56vw, 0.52rem);
     font-weight: 600;
     line-height: 1.5;
     letter-spacing: -0.015em;
@@ -1451,7 +1451,7 @@ body {
 
 .hero-editorial__pill i { color: #7a3e15; font-size: 1.05rem; }
 .hero-editorial__pill--development { top: 34%; left: 27%; animation-delay: -1s; }
-.hero-editorial__pill--performance { top: 29%; right: 22%; animation-delay: -2.5s; }
+.hero-editorial__pill--performance { top: 26.5%; right: 23.5%; animation-delay: -2.5s; }
 .hero-editorial__pill--systems { left: 26%; bottom: 40%; animation-delay: -3.5s; }
 .hero-editorial__pill--solutions { right: 19%; bottom: 33%; animation-delay: -4.4s; }
 
@@ -2945,6 +2945,7 @@ body {
     }
 
     .project-folders {
+        position: relative;
         padding-inline: 14vw;
         scroll-padding-inline: 14vw;
     }
@@ -2955,21 +2956,125 @@ body {
         width: 64vw;
     }
 
+    .project-panel {
+        padding: 1.15rem 1rem 1.35rem;
+        overflow: hidden;
+    }
+
+    .project-panel__header {
+        padding-bottom: 2.35rem;
+    }
+
+    .project-panel__header::after {
+        content: '‹  Toque nos lados ou arraste  ›';
+        letter-spacing: 0.09em;
+    }
+
     .project-grid,
     .project-grid--single {
-        padding-inline: 13vw;
-        scroll-padding-inline: 13vw;
+        position: relative;
+        display: flex;
+        align-items: stretch;
+        gap: 0.75rem;
+        width: calc(100% + 2rem);
+        margin-inline: -1rem;
+        padding: 1.1rem 13% 1.65rem;
+        scroll-padding-inline: 13%;
+        perspective: none;
     }
 
     .project-work {
-        flex-basis: 68vw;
-        width: 68vw;
-        min-width: 68vw;
+        flex: 0 0 74%;
+        width: 74%;
+        min-width: 74%;
+        opacity: 0.54;
+        filter: blur(2.6px) saturate(0.78);
+        transform: scale(0.9) translateY(0.45rem);
+        box-shadow: 0 0.9rem 2rem -1.4rem rgba(62, 39, 28, 0.35);
+        cursor: pointer;
+        transition:
+            opacity 0.38s ease,
+            filter 0.38s ease,
+            transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.38s ease;
+    }
+
+    .project-work.is-carousel-active {
+        z-index: 3;
+        opacity: 1;
+        filter: blur(0px) saturate(1);
+        transform: scale(1) translateY(0);
+        box-shadow: 0 1.45rem 2.8rem -1.4rem rgba(62, 39, 28, 0.52);
+        cursor: default;
+    }
+
+    .project-carousel-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        margin-top: 0.35rem;
+    }
+
+    .project-carousel-nav__btn {
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 1px solid rgba(139, 90, 53, 0.42);
+        border-radius: 50%;
+        background: rgba(255, 250, 242, 0.9);
+        color: #6b350f;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, opacity 180ms ease;
+    }
+
+    .project-carousel-nav__btn:active {
+        transform: scale(0.92);
+    }
+
+    .project-carousel-nav__btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+
+    .project-carousel-nav__dots {
+        display: flex;
+        align-items: center;
+        gap: 0.42rem;
+    }
+
+    .project-carousel-nav__dot {
+        width: 0.52rem;
+        height: 0.52rem;
+        padding: 0;
+        border: 1px solid #8b5a35;
+        border-radius: 999px;
+        background: transparent;
+        cursor: pointer;
+        transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+    }
+
+    .project-carousel-nav__dot.is-active {
+        width: 1.75rem;
+        background: #8b5a35;
+    }
+
+    .project-carousel-nav__counter {
+        min-width: 3.1rem;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #755943;
     }
 }
 
 @media screen and (min-width: 681px) {
-    .about-strip__nav {
+    .about-strip__nav,
+    .project-carousel-nav {
         display: none;
     }
 }
@@ -3023,11 +3128,25 @@ body {
 }
 
 .projects-showcase__intro {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1rem, 1.28vw, 1.16rem);
+    line-height: 1.62;
+    color: #3a2a1f;
+}
+
+.project-panel__header > p {
+    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.92rem, 1.2vw, 1.04rem);
+    line-height: 1.62;
+    color: #463427;
+}
+
+.project-work__content > p:not(.project-work__number) {
+    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
     font-weight: 500;
-    font-size: clamp(0.98rem, 1.25vw, 1.14rem);
-    line-height: 1.65;
-    color: #564538;
+    color: #3f2f24;
 }
 
 .project-folder--bios {

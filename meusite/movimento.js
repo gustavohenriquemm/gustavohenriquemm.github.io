@@ -34,6 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     if (laptopCode) {
+        const screenMask = laptopCode.closest('.hero-editorial__screen-mask');
+        const buildBadge = document.getElementById('hero-build-badge');
         const createTokenElement = (token) => {
             const element = document.createElement('span');
             element.className = `hero-editorial__code-token--${token.type}`;
@@ -46,13 +48,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const element = createTokenElement(token);
                 element.textContent = token.text;
             });
+            if (buildBadge) buildBadge.classList.add('is-ready');
         } else {
             let tokenIndex = 0;
             let characterIndex = 0;
             let tokenElement = createTokenElement(codeTokens[tokenIndex]);
+            let hasStartedTyping = false;
 
             const typeNextCharacter = () => {
-                if (tokenIndex >= codeTokens.length) return;
+                if (tokenIndex >= codeTokens.length) {
+                    if (buildBadge) buildBadge.classList.add('is-ready');
+                    return;
+                }
 
                 const token = codeTokens[tokenIndex];
                 const character = token.text[characterIndex];
@@ -75,7 +82,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.setTimeout(typeNextCharacter, delay);
             };
 
-            window.setTimeout(typeNextCharacter, 1050);
+            const startTyping = () => {
+                if (hasStartedTyping) return;
+                hasStartedTyping = true;
+                if (screenMask) screenMask.classList.add('is-typing');
+                typeNextCharacter();
+            };
+
+            const waitIntro = document.documentElement.classList.contains('intro-active');
+            if (waitIntro) {
+                window.addEventListener('hero-intro:start-typing', startTyping, { once: true });
+                window.setTimeout(startTyping, 5600);
+            } else {
+                window.setTimeout(startTyping, 1050);
+            }
         }
     }
 

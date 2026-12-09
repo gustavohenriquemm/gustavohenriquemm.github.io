@@ -8,8 +8,78 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!tabs.length || !panels.length) return;
 
+    const navMap = new Map();
+
+    const centerItem = (container, item, smooth = true) => {
+        if (!container || !item) return;
+        const containerRect = container.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        if (!containerRect.width || !itemRect.width) return;
+        const delta = (itemRect.left + itemRect.width / 2) - (containerRect.left + containerRect.width / 2);
+        const targetLeft = Math.max(0, container.scrollLeft + delta);
+        container.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    const getNavControl = (grid) => {
+        if (navMap.has(grid)) return navMap.get(grid);
+        const cards = [...grid.querySelectorAll('.project-work')];
+        if (cards.length <= 1) return null;
+
+        const nav = document.createElement('div');
+        nav.className = 'project-carousel-nav';
+        nav.setAttribute('aria-label', 'Navegação entre projetos');
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'project-carousel-nav__btn';
+        prevBtn.setAttribute('aria-label', 'Projeto anterior');
+        prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'project-carousel-nav__dots';
+        const dots = cards.map((card, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'project-carousel-nav__dot';
+            dot.setAttribute('aria-label', `Ver projeto ${idx + 1}`);
+            dot.addEventListener('click', () => centerItem(grid, card, true));
+            dotsWrap.appendChild(dot);
+            return dot;
+        });
+
+        const counter = document.createElement('span');
+        counter.className = 'project-carousel-nav__counter';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'project-carousel-nav__btn';
+        nextBtn.setAttribute('aria-label', 'Próximo projeto');
+        nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+
+        nav.appendChild(prevBtn);
+        nav.appendChild(dotsWrap);
+        nav.appendChild(counter);
+        nav.appendChild(nextBtn);
+
+        grid.insertAdjacentElement('afterend', nav);
+
+        const state = { nav, prevBtn, nextBtn, dots, counter, activeIndex: 0 };
+        prevBtn.addEventListener('click', () => {
+            const target = Math.max(0, state.activeIndex - 1);
+            centerItem(grid, cards[target], true);
+        });
+        nextBtn.addEventListener('click', () => {
+            const target = Math.min(cards.length - 1, state.activeIndex + 1);
+            centerItem(grid, cards[target], true);
+        });
+
+        navMap.set(grid, state);
+        return state;
+    };
+
     const updateCarouselSelection = (grid) => {
         const cards = [...grid.querySelectorAll('.project-work')];
+        if (!cards.length) return;
 
         if (!mobileCarousel.matches) {
             cards.forEach((card) => {
@@ -19,31 +89,47 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const gridCenter = grid.scrollLeft + (grid.clientWidth / 2);
-        let selectedCard = cards[0];
+        const gridRect = grid.getBoundingClientRect();
+        if (!gridRect.width) return;
+        const gridCenterX = gridRect.left + gridRect.width / 2;
+
+        let selectedIndex = 0;
         let shortestDistance = Number.POSITIVE_INFINITY;
 
-        cards.forEach((card) => {
-            const cardCenter = card.offsetLeft + (card.offsetWidth / 2);
-            const distance = Math.abs(gridCenter - cardCenter);
-
+        cards.forEach((card, idx) => {
+            const rect = card.getBoundingClientRect();
+            const cardCenterX = rect.left + rect.width / 2;
+            const distance = Math.abs(gridCenterX - cardCenterX);
             if (distance < shortestDistance) {
                 shortestDistance = distance;
-                selectedCard = card;
+                selectedIndex = idx;
             }
         });
 
-        cards.forEach((card) => {
-            const selected = card === selectedCard;
+        cards.forEach((card, idx) => {
+            const selected = idx === selectedIndex;
             card.classList.toggle('is-carousel-active', selected);
-
             if (selected) card.setAttribute('aria-current', 'true');
             else card.removeAttribute('aria-current');
         });
+
+        const navState = getNavControl(grid);
+        if (navState) {
+            navState.activeIndex = selectedIndex;
+            navState.prevBtn.disabled = selectedIndex <= 0;
+            navState.nextBtn.disabled = selectedIndex >= cards.length - 1;
+            navState.counter.textContent = `${String(selectedIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+            navState.dots.forEach((dot, idx) => {
+                dot.classList.toggle('is-active', idx === selectedIndex);
+            });
+        }
     };
 
     const prepareMobileCarousels = () => {
-        projectGrids.forEach((grid) => updateCarouselSelection(grid));
+        projectGrids.forEach((grid) => {
+            getNavControl(grid);
+            updateCarouselSelection(grid);
+        });
     };
 
     projectGrids.forEach((grid) => {
@@ -53,6 +139,16 @@ document.addEventListener('DOMContentLoaded', () => {
             cancelAnimationFrame(animationFrame);
             animationFrame = requestAnimationFrame(() => updateCarouselSelection(grid));
         }, { passive: true });
+
+        // Ao tocar em um card lateral embaçado, centraliza ele com animação em vez de abrir link acidentalmente
+        grid.addEventListener('click', (event) => {
+            if (!mobileCarousel.matches) return;
+            const card = event.target.closest('.project-work');
+            if (!card || card.classList.contains('is-carousel-active')) return;
+            event.preventDefault();
+            event.stopPropagation();
+            centerItem(grid, card, true);
+        }, true);
     });
 
     const selectCategory = (tab, shouldMoveFocus = false) => {
@@ -74,17 +170,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const selectedGrid = selectedPanel?.querySelector('.project-grid');
 
             if (selectedGrid && mobileCarousel.matches) {
+                getNavControl(selectedGrid);
                 const cards = [...selectedGrid.querySelectorAll('.project-work')];
-                const initialCard = cards[Math.min(1, cards.length - 1)];
-                const centeredCardPosition = initialCard
-                    ? initialCard.offsetLeft - ((selectedGrid.clientWidth - initialCard.offsetWidth) / 2)
-                    : 0;
-                selectedGrid.scrollLeft = Math.max(0, centeredCardPosition);
+                // Começar no card 2 quando há 3+ projetos (mostra os dois lados embaçados!) ou card 1 quando há 2
+                const startIndex = cards.length >= 3 ? 1 : 0;
+                const initialCard = cards[startIndex];
+                if (initialCard) {
+                    centerItem(selectedGrid, initialCard, false);
+                }
                 updateCarouselSelection(selectedGrid);
 
                 const folderTrack = tab.parentElement;
-                const centeredPosition = tab.offsetLeft - ((folderTrack.clientWidth - tab.offsetWidth) / 2);
-                folderTrack.scrollTo({ left: Math.max(0, centeredPosition), behavior: 'smooth' });
+                centerItem(folderTrack, tab, true);
             }
         });
 

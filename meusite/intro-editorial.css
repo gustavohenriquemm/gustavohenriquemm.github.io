@@ -1,0 +1,407 @@
+/* ============================================================================
+   ABERTURA EDITORIAL "ATELIER CODE" — PORTFÓLIO GUSTAVO HENRIQUE
+   Versão otimizada 100% GPU (transform + opacity) sem reflow/filter thrashing.
+   ============================================================================ */
+
+/* Guarda pré-pintura leve (sem visibility:hidden em massa para não gerar reflow) */
+html.intro-curtain-locked,
+html.intro-curtain-locked body {
+    background: #160e08 !important;
+    overflow: hidden !important;
+}
+
+html.intro-curtain-locked .hero-editorial__seam,
+html.intro-curtain-locked .page-progress {
+    opacity: 0 !important;
+}
+
+html.intro-active .site-header {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.intro-active .hero-editorial__stage {
+    z-index: 2;
+}
+
+html.intro-active .hero-editorial__eyebrow,
+html.intro-active .hero-editorial__first,
+html.intro-active .hero-editorial__last,
+html.intro-active .hero-editorial__shape--back,
+html.intro-active .hero-editorial__shape--front,
+html.intro-active .hero-editorial__portrait,
+html.intro-active .hero-editorial__code-window,
+html.intro-active .hero-editorial__laptop,
+html.intro-active .hero-editorial__intro,
+html.intro-active .hero-editorial__tech,
+html.intro-active .hero-editorial__pill,
+html.intro-active .hero-editorial__orbits path {
+    opacity: 0;
+    transition: none !important;
+}
+
+html.intro-active .hero-editorial__pill,
+html.intro-active .hero-editorial__tech {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.intro-active .hero-editorial__laptop-lid,
+html.intro-active .hero-editorial__screen-mask,
+html.intro-active .hero-editorial__pill,
+html.intro-done .hero-editorial__laptop-lid,
+html.intro-done .hero-editorial__screen-mask {
+    animation: none !important;
+}
+
+html.intro-active .hero-editorial__typing-caret {
+    animation: none !important;
+    opacity: 0;
+}
+
+.hero-editorial__screen-mask.is-typing .hero-editorial__typing-caret {
+    animation: hero-caret-blink 0.65s steps(1, end) infinite !important;
+}
+
+/* Topo espresso atrás da navbar antes dela deslizar */
+.intro-header-cap {
+    position: fixed;
+    top: -60px;
+    left: 0;
+    right: 0;
+    height: 158px;
+    z-index: 990;
+    background: #160e08;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+/* Cobertura inferior para telas altas (ex.: celular) — garante 100% da viewport coberta desde o ms 0 */
+.intro-bottom-cap {
+    position: fixed;
+    top: 55vh;
+    left: 0;
+    right: 0;
+    bottom: -140px;
+    z-index: 990;
+    background: linear-gradient(180deg, #120b06 0%, #160e08 100%);
+    pointer-events: none;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.intro-bottom-cap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(223, 174, 116, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(223, 174, 116, 0.22) 1px, transparent 1px);
+    background-size: 84px 84px;
+}
+
+/* Cortina diagonal espresso dentro do hero (z: 1, atrás do portal e da foto) */
+.intro-curtain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    will-change: opacity;
+}
+
+.intro-curtain__half {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(185, 126, 70, 0.16) 0%, rgba(44, 26, 15, 0.35) 38%, transparent 70%),
+        linear-gradient(135deg, #21140c 0%, #160e08 55%, #120b06 100%);
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.intro-curtain__half::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(223, 174, 116, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(223, 174, 116, 0.22) 1px, transparent 1px);
+    background-size: 84px 84px;
+}
+
+.intro-curtain__half--tl {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.intro-curtain__half--br {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.intro-curtain__seam {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Camada Ato I: Estúdio Tipográfico & Telemetria */
+.intro-studio {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: opacity;
+}
+
+.intro-ghost {
+    position: absolute;
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(6.2rem, 16.5vw, 19.5rem);
+    font-weight: 700;
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(229, 188, 139, 0.14);
+    white-space: nowrap;
+    user-select: none;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.intro-ghost--top {
+    top: clamp(4.5rem, 12vh, 8.5rem);
+    left: clamp(1rem, 4.8vw, 5.5rem);
+}
+
+.intro-ghost--bottom {
+    bottom: clamp(4.5rem, 10vh, 7rem);
+    right: clamp(1rem, 4.8vw, 5.5rem);
+}
+
+.intro-crosshair {
+    position: relative;
+    width: min(680px, 84vw);
+    margin-top: clamp(185px, 24vh, 235px);
+}
+
+.intro-crosshair__track {
+    width: 100%;
+    height: 1px;
+    background: rgba(223, 174, 116, 0.2);
+    overflow: hidden;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.intro-crosshair__fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(223, 174, 116, 0.25), #f2cfa0, rgba(223, 174, 116, 0.25));
+    transform-origin: left center;
+    will-change: transform;
+}
+
+.intro-telemetry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: clamp(0.62rem, 0.8vw, 0.76rem);
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    color: rgba(235, 198, 150, 0.78);
+    text-transform: uppercase;
+}
+
+.intro-telemetry__pct {
+    color: #f3d2a4;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+}
+
+/* Monograma GH voador em vetor cobre */
+.intro-flying-gh {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: clamp(150px, 13.5vw, 240px);
+    aspect-ratio: 4 / 3;
+    z-index: 1200;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: center center;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.intro-flying-gh svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Máscaras letra por letra (sobrescreve .hero-editorial__title span { position: absolute } do theme-beige.css!) */
+.intro-char-mask,
+.hero-editorial__title .intro-char-mask {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    white-space: normal;
+    padding: 0.14em 0.04em 0.1em 0.02em;
+    margin: -0.14em -0.04em -0.1em -0.02em;
+}
+
+.intro-char,
+.hero-editorial__title .intro-char {
+    position: relative;
+    display: inline-block;
+    white-space: normal;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.intro-copy-mask {
+    overflow: hidden;
+}
+
+.intro-copy-mask > p {
+    will-change: transform, opacity;
+}
+
+/* Faísca luminosa na ponta das órbitas SVG */
+.intro-orbit-spark {
+    fill: #f6c98e;
+}
+
+/* Onda concêntrica de encaixe das pílulas */
+.intro-pill-ripple {
+    position: absolute;
+    z-index: 11;
+    border-radius: 999px;
+    border: 2px solid rgba(169, 104, 55, 0.72);
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* Brilho diagonal metálico no CTA "Ver Projetos" usando apenas transform (GPU) */
+.hero-editorial__intro a {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-editorial__intro a .hero-cta__gloss {
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 46%;
+    height: 140%;
+    background: linear-gradient(105deg, transparent 0%, rgba(255, 246, 230, 0.48) 50%, transparent 100%);
+    transform: translate3d(-150%, 0, 0) skewX(-24deg);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+html:not(.intro-active) .hero-editorial__intro a:hover .hero-cta__gloss {
+    animation: hero-cta-gloss-sweep 0.68s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes hero-cta-gloss-sweep {
+    0% { transform: translate3d(-150%, 0, 0) skewX(-24deg); opacity: 0; }
+    25% { opacity: 0.95; }
+    100% { transform: translate3d(320%, 0, 0) skewX(-24deg); opacity: 0; }
+}
+
+/* Badge "✓ pronto" no editor do MacBook */
+.hero-editorial__build-badge {
+    position: absolute;
+    right: 16%;
+    bottom: 10%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(152, 195, 121, 0.16);
+    border: 1px solid rgba(152, 195, 121, 0.44);
+    color: #a8d886;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: clamp(6.5px, 0.55vw, 8.5px);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 380ms ease, transform 380ms ease;
+    pointer-events: none;
+}
+
+.hero-editorial__build-badge.is-ready {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Rotação sutil e contínua do átomo React após a abertura */
+html:not(.intro-active) .hero-editorial__tech .fa-react {
+    animation: hero-react-spin 18s linear infinite;
+}
+
+@keyframes hero-react-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Ajustes responsivos para telas menores / celular */
+@media (max-width: 999px) {
+    .intro-header-cap {
+        height: 142px;
+    }
+}
+
+@media (max-width: 680px) {
+    .intro-ghost--top {
+        top: 6rem;
+        left: 0.75rem;
+    }
+
+    .intro-ghost--bottom {
+        bottom: 5.5rem;
+        right: 0.75rem;
+    }
+
+    .intro-crosshair {
+        margin-top: 155px;
+    }
+
+    .intro-telemetry {
+        letter-spacing: 0.14em;
+        font-size: 0.58rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-editorial__tech .fa-react,
+    .hero-editorial__intro a:hover .hero-cta__gloss {
+        animation: none !important;
+    }
+}
