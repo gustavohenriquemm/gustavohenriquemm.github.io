@@ -2,17 +2,50 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio Gustavo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gustavo Henrique — Desenvolvedor Web | Portfólio</title>
+    <meta name="description" content="Desenvolvimento web com foco em soluções modernas, funcionais e personalizadas: sites institucionais, landing pages, sistemas web, lojas virtuais e sites bio.">
+    <link rel="canonical" href="https://gustavohenriquemm.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gustavohenriquemm.com/">
+    <meta property="og:title" content="Gustavo Henrique — Desenvolvedor Web | Portfólio">
+    <meta property="og:description" content="Desenvolvimento web com foco em soluções modernas, funcionais e personalizadas.">
+    <meta property="og:image" content="https://gustavohenriquemm.com/meusite/img/gustavo-recorte-editorial-v3.png">
     <link rel="icon" type="image/svg+xml" href="./meusite/img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..700;1,500..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./meusite/homr.css ">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500..700;1,500..700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./meusite/homr.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./meusite/theme-beige.css?v=20261201b">
-    <script defer src="./meusite/projetos.js?v=20261113k"></script>
-    <script defer src="./meusite/movimento.js?v=20261201a"></script>
+    <link rel="stylesheet" href="./meusite/theme-beige.css?v=20261202b">
+    <link rel="stylesheet" href="./meusite/intro-editorial.css?v=20261204a">
+    <script>
+        (() => {
+            const navigation = performance.getEntriesByType('navigation')[0];
+            if (navigation && navigation.type === 'reload' && window.matchMedia('(min-width: 681px)').matches) {
+                if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+                history.replaceState(history.state, '', location.pathname + location.search);
+                window.scrollTo(0, 0);
+                document.addEventListener('DOMContentLoaded', () => {
+                    const root = document.documentElement;
+                    const previous = root.style.scrollBehavior;
+                    root.style.scrollBehavior = 'auto';
+                    window.scrollTo(0, 0);
+                    root.style.scrollBehavior = previous;
+                }, { once: true });
+            }
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const hash = window.location.hash;
+            const atHero = !hash || hash === '#HOME';
+            if (!reduceMotion && atHero) {
+                document.documentElement.classList.add('intro-active', 'intro-curtain-locked');
+            }
+        })();
+    </script>
+    <noscript><style>html.intro-active .site-header, html.intro-active .hero-editorial *{opacity:1!important;transform:none!important;}</style></noscript>
+    <script defer src="./meusite/projetos.js?v=20261202b"></script>
+    <script defer src="./meusite/intro-editorial.js?v=20261202b"></script>
+    <script defer src="./meusite/movimento.js?v=20261202b"></script>
     <script defer src="./meusite/sobre-strip.js?v=20261113k"></script>
 </head>
 <body>
@@ -88,6 +121,7 @@
                                         <img src="./meusite/img/notebook-codigo-editorial.png" alt="Notebook abrindo e exibindo um editor de código colorido">
                                         <span class="hero-editorial__screen-mask" aria-hidden="true">
                                             <pre class="hero-editorial__typed-code"><code id="hero-laptop-code"></code><i class="hero-editorial__typing-caret"></i></pre>
+                                            <span class="hero-editorial__build-badge" id="hero-build-badge" aria-hidden="true">✓ pronto</span>
                                         </span>
                                     </span>
                                     <span class="hero-editorial__laptop-base" aria-hidden="true">
